@@ -1,0 +1,7 @@
+<resources>
+    <string name="samplemodule_title">Sample Module</string>
+    <string name="samplemodule_back">Back</string>
+    <string name="samplemodule_search">Search</string>
+    <string name="samplemodule_gallery_title">Component gallery</string>
+    <string name="samplemodule_gallery_open">Components</string>
+</resources>

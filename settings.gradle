@@ -1,0 +1,27 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
+    repositories {
+        google()
+        mavenCentral()
+        maven { url = uri("$rootDir/maven-local") }
+        maven { url = uri("https://jitpack.io") }
+    }
+}
+
+rootProject.name = "SmartOfficeFramework"
+
+// Demo host used only to run and verify the module. It is NOT delivered back to DEWA.
+include ':app'
+
+// The module to be developed. Rename this folder, the include name and the package
+// (see docs/INTEGRATION_GUIDE.md) before starting real work.
+include ':samplemodule'
+project(':samplemodule').projectDir = new File('modules/samplemodule')

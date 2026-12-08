@@ -1,0 +1,52 @@
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.compose.compiler)
+}
+
+android {
+    packaging {
+        resources {
+            excludes += ['DebugProbesKt.bin', 'META-INF/LICENSE', 'META-INF/LICENSE.txt', 'META-INF/DEPENDENCIES', 'META-INF/NOTICE', 'META-INF/INDEX.LIST', 'META-INF/AL2.0', 'META-INF/LGPL2.1', 'META-INF/io.netty.versions.properties']
+        }
+    }
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
+    namespace "com.so.smartoffice.demo"
+
+    defaultConfig {
+        applicationId "com.so.smartoffice.demo"
+        minSdk 28
+        targetSdk 37
+        versionCode 1
+        versionName providers.gradleProperty('appVersionName').get()
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildFeatures {
+        compose true
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+    }
+}
+
+dependencies {
+    implementation 'com.so:controller-core:2.14.0'
+    implementation project(':samplemodule')
+}
+
+// Transitive libraries of the controller AAR ship two XmlPull implementations; keep one.
+configurations.configureEach {
+    exclude group: 'xpp3', module: 'xpp3'
+}
