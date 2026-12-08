@@ -1,4 +1,4 @@
-# DEWA Coding Guidelines (updated for SmartOffice 2.14.0)
+# DEWA Coding Guidelines
 
 ## General
 1. Use descriptive names; one purpose per function; no dead code; comment only what needs clarification.

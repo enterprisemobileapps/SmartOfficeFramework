@@ -1,6 +1,6 @@
 # controller-core AAR – Contents
 
-`com.so:controller-core:2.14.0` is a compiled, **R8-shrunk and obfuscated** AAR (no sources). Drop-in via `maven-local`.
+The controller (`com.so:controller-core`) is a compiled, **R8-shrunk and obfuscated** AAR (no sources). Drop-in via `maven-local`.
 
 ## Included (reusable, public API)
 - Theme and `ae.compose` components (button, input field, bottom sheet, alerts, chips, date picker, tiles, search, list items, ...)
