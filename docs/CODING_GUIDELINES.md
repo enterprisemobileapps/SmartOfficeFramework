@@ -30,11 +30,5 @@ Handle every exception and null case; never crash; rethrow `CancellationExceptio
 - SDK/tooling: use the template as provided (compile/target 37, minSdk 28, Java 17); do not change versions.
 - Tests: unit tests for ViewModels and mappers (`:<module>:testDebugUnitTest`).
 
-## iOS (reference; maintained by the iOS team)
-- Swift Package, Swift, SwiftUI, iOS 17+, MVVM, Apple-silicon support, Realm (SPM) for local storage, SF Symbols.
-- Use `SWCPackage` for network calls, UserDefaults, Keychain and theme colours (`Color.SWCTheme.primary`).
-- Post `KPINotificationEvent` for every KPI with: `logType`, `moduleKey`, `operationKey`, `requestId`, `remarks` (all `String`).
-- Share the package together with one Xcode project that references it.
-
 ## Testing checklist
 Phone/tablet, portrait/landscape, light/dark, English/Arabic, large font, offline/error paths, matches approved design.

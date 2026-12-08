@@ -13,21 +13,6 @@ The controller (`com.so:controller-core`) is a compiled, **R8-shrunk and obfusca
 - `AppStatusApplication`, `AppBuildConfig` / `AppBuildConfigProvider`
 - Sample components (in `modules/samplemodule`)
 
-## Internal (shipped only as obfuscated bytecode, not public API – do not reference)
-- Local database layer (entities, DAOs, migrations): names/members obfuscated by R8; only the Room `AppDatabase` shell stays, because Room requires it. It is needed internally by the network engine for session/token handling.
-
-## Excluded
-- Source code, Room schema exports
-- Radaee PDF (PDF opens with the system viewer), native C++ libraries
-- Origo/HID, Samsung Pay, tap-and-pay SDKs
-- Azure video/calling, AI, payment, geofence, quiz, risk assessment, QAFELA, file explorer features, podcast/data-table, user/contact selection
-- Login / OneID / PingID / SD network packages
-- Real hosts (placeholder `api.example.invalid`), encryption keys/IVs (placeholders), certificate pinning, network security configs
-- AndroidManifest entries, google-services, keystores
-- Internal contact emails
-
-Regenerate the AAR for every SmartOffice release.
-
 ## Where to find usage examples
 Run the demo, open the sample module and tap **Components** (top bar). The gallery source is
 `modules/samplemodule/.../presentation/gallery/ComponentGalleryScreen.kt` and shows working usage of:
